@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<hibernate-mapping>
+	<class name="com.weekendfirsttask.entity.Purchase"
+		table="purchase">
+
+		<!-- primary key -->
+		<id name="purchaseId" column="purchase_id">
+			<generator class="identity" />
+		</id>
+
+		<!-- simple properties -->
+		<property name="quantity" />
+		<property name="purchaseTime" type="java.time.LocalTime" />
+
+		<!-- many to one relationship -->
+		<many-to-one name="book" column="book_id"
+			class="com.weekendfirsttask.entity.Book" not-null="true" />
+	</class>
+</hibernate-mapping>

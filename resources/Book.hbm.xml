@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<hibernate-mapping>
+	<class name="com.weekendfirsttask.entity.Book" table="books">
+		<id name="bookId" column="book_id">
+			<generator class="identity" />
+		</id>
+		<property name="bookTitle" />
+		<property name="bookAuthor" />
+		<property name="bookPrice" />
+
+		<list name="purchases" inverse="true" cascade="all">
+		    <!-- Purchase Table ki foreign ki --> 
+			<key column="book_id" /> 
+			
+			<list-index column="LIST_INDEX" />
+			<one-to-many class="com.weekendfirsttask.entity.Purchase" />
+		</list>
+	</class>
+</hibernate-mapping>
