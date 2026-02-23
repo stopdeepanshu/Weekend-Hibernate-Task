@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+
+
+<hibernate-mapping>
+
+	<class name="com.weekendtask2.entity.Product" table="product">
+
+		<id name="prodId" column="prod_id">
+			<generator class="identity" />
+		</id>
+
+		<property name="prodName" column="prod_name" />
+		<property name="price" column="price" />
+		<property name="stock" column="stock" />
+
+	</class>
+</hibernate-mapping>

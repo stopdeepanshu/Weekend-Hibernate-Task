@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<hibernate-mapping>
+
+    <class name="com.weekendtask2.entity.Order" table="orders">
+
+        <id name="orderId" column="order_id">
+            <generator class="identity"/>
+        </id>
+
+        <property name="quantity" column="quantity"/>
+
+        <many-to-one name="product"
+                     column="prod_id"
+                     class="com.weekendtask2.entity.Product"
+                     not-null="true"/>
+
+    </class>
+
+</hibernate-mapping>
