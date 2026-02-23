@@ -1,38 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <hibernate-configuration>
-	<session-factory><!--jitne bhi session factory honge utne hum diffrent DB 
-			se connect kr skte hai -->
+    <session-factory>
 
-		<!-- konsa jdbc drievr use krna hai. -->
-		<property name="hibernate.connection.driver_class">
-			org.postgresql.Driver   <!-- ctrl +shift+T(used to check the type of ) -->
-		</property>
+        <property name="hibernate.connection.driver_class">
+            org.postgresql.Driver
+        </property>
 
-		<property name="hibernate.connection.url">
-		    <!-- DB ka port numebr or db name dete hai connection url me -->
-			jdbc:postgresql://localhost:5432/hibernate_weeekend_task_db	
-		</property>
+        <property name="hibernate.connection.url">
+            jdbc:postgresql://localhost:5432/hibernate_weeekend_task_db
+        </property>
 
+        <property name="hibernate.connection.username">postgres</property>
 
-		<property name="hibernate.connection.username">postgres</property> <!-- db username -->
-		
-		<property name="hibernate.connection.password">root</property>  <!-- db password -->
-		
+        <property name="hibernate.connection.password">root</property>
 
-		<!-- Dialect -->
-		
-		<property name="hibernate.dialect"> <!-- Bhai, main PostgreSQL use kar raha hoon, uske hisaab se SQL bana." -->
-			org.hibernate.dialect.PostgreSQLDialect
-		</property>
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.PostgreSQLDialect
+        </property>
 
-		<!-- Automatically Create Tables -->
-		<property name="hibernate.hbm2ddl.auto">update</property> <!-- //hbm is hibernate mapping file// update, create-drop -->
-		
-		<property name="hibernate.show_sql">true</property>
-		<!-- XML Mapping Files -->
-		<mapping resource="Book.hbm.xml" />
-		<mapping resource="Purchase.hbm.xml" />
+        <property name="hibernate.hbm2ddl.auto">update</property>
 
-	</session-factory>
+        <property name="hibernate.show_sql">true</property>
+
+        <mapping resource="Book.hbm.xml"/>
+        <mapping resource="Purchase.hbm.xml"/>
+
+    </session-factory>
 </hibernate-configuration>
