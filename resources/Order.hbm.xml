@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<hibernate-mapping>
+
+    <class name="com.weekendtask3.entity.Order" table="orders">
+
+        <!-- Primary Key -->
+        <id name="orderId" column="order_id">
+            <generator class="identity"/>
+        </id>
+
+        <!-- Quantity -->
+        <property name="quantity" column="quantity"/>
+
+        <!-- Order Time -->
+        <property name="orderTime" column="order_time" type="timestamp"/>
+
+        <!-- Product Relationship -->
+        <many-to-one name="product"
+                     column="prod_id"
+                     class="com.weekendtask3.entity.Product"
+                     not-null="true"/>
+
+    </class>
+
+</hibernate-mapping>
